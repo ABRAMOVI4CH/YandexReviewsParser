@@ -159,7 +159,10 @@ export class Parser {
     }
 
     const date = await getAttributeFromXPath(elem, ".//meta[@itemprop='datePublished']", 'content');
-    const text = await getTextFromXPath(elem, ".//span[@class='business-review-view__body-text']");
+    const text = await getTextFromXPath(
+      elem,
+      ".//div[contains(@class, 'business-review-view__body') and @itemprop='reviewBody']"
+    );
 
     const starClasses = await getClassNamesFromXPath(
       elem,
