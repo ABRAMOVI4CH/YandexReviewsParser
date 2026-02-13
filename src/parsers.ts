@@ -2,7 +2,7 @@ import type { ElementHandle, Page } from 'puppeteer';
 import { listToNum, formatRating, formDate, getCountStar } from './helpers';
 import { createReview, createInfo, type Info, type Review } from './storage';
 
-type RootHandle = Page | ElementHandle<Element>;
+type RootHandle = Page | ElementHandle<Node>;
 
 type ParseResult = {
   company_info?: Info;
@@ -10,9 +10,9 @@ type ParseResult = {
   error?: string;
 };
 
-const isElementHandle = (root: RootHandle): root is ElementHandle<Element> =>
-  Boolean(root && typeof (root as ElementHandle<Element>).asElement === 'function' &&
-    (root as ElementHandle<Element>).asElement() !== null);
+const isElementHandle = (root: RootHandle): root is ElementHandle<Node> =>
+  Boolean(root && typeof (root as ElementHandle<Node>).asElement === 'function' &&
+    (root as ElementHandle<Node>).asElement() !== null);
 
 const getTextFromXPath = async (root: RootHandle, xpath: string): Promise<string | null> => {
   if (isElementHandle(root)) {

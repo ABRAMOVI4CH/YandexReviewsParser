@@ -5,13 +5,13 @@ TypeScript rewrite of the Python Yandex Maps reviews parser.
 ## Install
 
 ```bash
-npm install yandex-reviews-parser
+pnpm add ya-reviews-parser
 ```
 
 For local development:
 
 ```bash
-npm install
+pnpm install
 ```
 
 ## Build
@@ -23,13 +23,35 @@ npm run build
 ## Publish
 
 ```bash
-npm publish --access public
+pnpm publish --access public
 ```
 
 ## Usage
 
+ESM:
+
 ```js
-const { YandexParser } = require('yandex-reviews-parser');
+import { YandexParser } from 'ya-reviews-parser';
+
+(async () => {
+  const id = 1234;
+  const parser = new YandexParser(id);
+
+  const allData = await parser.parse();
+  console.log(allData);
+
+  const company = await parser.parse('company');
+  console.log(company);
+
+  const reviews = await parser.parse('reviews');
+  console.log(reviews);
+})();
+```
+
+CJS:
+
+```js
+const { YandexParser } = require('ya-reviews-parser');
 
 (async () => {
   const id = 1234;
