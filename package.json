@@ -1,6 +1,6 @@
 {
   "name": "ya-reviews-parser",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Y.Maps reviews parser (TypeScript)",
   "license": "MIT",
   "main": "dist/cjs/index.cjs",
