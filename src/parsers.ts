@@ -16,7 +16,7 @@ const isElementHandle = (root: RootHandle): root is ElementHandle<Node> =>
 
 const getTextFromXPath = async (root: RootHandle, xpath: string): Promise<string | null> => {
   if (isElementHandle(root)) {
-    return root.evaluate((el, xp) => {
+    return root.evaluate((el: Node, xp: string) => {
       const doc = el.ownerDocument || document;
       const result = doc.evaluate(xp, el, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
       const node = result.singleNodeValue;
@@ -24,7 +24,7 @@ const getTextFromXPath = async (root: RootHandle, xpath: string): Promise<string
       return text ? text.trim() : null;
     }, xpath);
   }
-  return root.evaluate((xp) => {
+  return root.evaluate((xp: string) => {
     const result = document.evaluate(xp, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
     const node = result.singleNodeValue;
     const text = node ? node.textContent : null;
@@ -38,7 +38,7 @@ const getAttributeFromXPath = async (
   attr: string
 ): Promise<string | null> => {
   if (isElementHandle(root)) {
-    return root.evaluate((el, xp, name) => {
+    return root.evaluate((el: Node, xp: string, name: string) => {
       const doc = el.ownerDocument || document;
       const result = doc.evaluate(xp, el, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
       const node = result.singleNodeValue as Element | null;
@@ -49,7 +49,7 @@ const getAttributeFromXPath = async (
       return value === null ? null : value;
     }, xpath, attr);
   }
-  return root.evaluate((xp, name) => {
+  return root.evaluate((xp: string, name: string) => {
     const result = document.evaluate(xp, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
     const node = result.singleNodeValue as Element | null;
     if (!node) {
@@ -62,7 +62,7 @@ const getAttributeFromXPath = async (
 
 const getTextsFromXPath = async (root: RootHandle, xpath: string): Promise<string[]> => {
   if (isElementHandle(root)) {
-    return root.evaluate((el, xp) => {
+    return root.evaluate((el: Node, xp: string) => {
       const doc = el.ownerDocument || document;
       const result = doc.evaluate(xp, el, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
       const values: string[] = [];
@@ -76,7 +76,7 @@ const getTextsFromXPath = async (root: RootHandle, xpath: string): Promise<strin
       return values;
     }, xpath);
   }
-  return root.evaluate((xp) => {
+  return root.evaluate((xp: string) => {
     const result = document.evaluate(xp, document, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
     const values: string[] = [];
     let node = result.iterateNext();
@@ -92,7 +92,7 @@ const getTextsFromXPath = async (root: RootHandle, xpath: string): Promise<strin
 
 const getClassNamesFromXPath = async (root: RootHandle, xpath: string): Promise<string[]> => {
   if (isElementHandle(root)) {
-    return root.evaluate((el, xp) => {
+    return root.evaluate((el: Node, xp: string) => {
       const doc = el.ownerDocument || document;
       const result = doc.evaluate(xp, el, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
       const values: string[] = [];
@@ -104,7 +104,7 @@ const getClassNamesFromXPath = async (root: RootHandle, xpath: string): Promise<
       return values;
     }, xpath);
   }
-  return root.evaluate((xp) => {
+  return root.evaluate((xp: string) => {
     const result = document.evaluate(xp, document, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
     const values: string[] = [];
     let node = result.iterateNext() as Element | null;
@@ -128,14 +128,14 @@ export class Parser {
   }
 
   async scrollToBottom(elem: ElementHandle<Element>): Promise<void> {
-    await elem.evaluate((el) => el.scrollIntoView());
+    await elem.evaluate((el: Element) => el.scrollIntoView());
     await this.delay(1000);
     const elements = await this.page.$$('.business-reviews-card-view__review');
     if (!elements || elements.length === 0) {
       return;
     }
     const newElem = elements[elements.length - 1];
-    const isSame = await this.page.evaluate((a, b) => a === b, elem, newElem);
+    const isSame = await this.page.evaluate((a: Element, b: Element) => a === b, elem, newElem);
     if (isSame) {
       return;
     }
