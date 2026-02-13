@@ -8,24 +8,6 @@ TypeScript rewrite of the Python Yandex Maps reviews parser.
 pnpm add ya-reviews-parser
 ```
 
-For local development:
-
-```bash
-pnpm install
-```
-
-## Build
-
-```bash
-npm run build
-```
-
-## Publish
-
-```bash
-pnpm publish --access public
-```
-
 ## Usage
 
 ESM:
