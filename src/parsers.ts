@@ -191,6 +191,10 @@ export class Parser {
 
   async getDataCampaign(): Promise<Info> {
     const name = await getTextFromXPath(this.page, ".//h1[@class='orgpage-header-view__header']");
+    const address = await getTextFromXPath(
+      this.page,
+      ".//a[contains(@class, 'business-contacts-view__address-link')]"
+    );
 
     let rating = 0;
     let countRating = 0;
@@ -226,6 +230,7 @@ export class Parser {
 
     return createInfo({
       name,
+      address,
       rating,
       countRating,
       stars,

@@ -9,6 +9,7 @@ export type Review = {
 
 export type Info = {
   name: string | null;
+  address: string | null;
   rating: number;
   count_rating: number;
   stars: number;
@@ -32,11 +33,13 @@ export const createReview = (data: {
 
 export const createInfo = (data: {
   name: string | null;
+  address: string | null;
   rating: number;
   countRating: number;
   stars: number;
 }): Info => ({
   name: data.name,
+  address: data.address,
   rating: data.rating,
   count_rating: data.countRating,
   stars: data.stars,
